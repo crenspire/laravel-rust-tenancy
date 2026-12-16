@@ -1,0 +1,33 @@
+[package]
+name = "crenspire-tenancy"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+repository = "https://github.com/crenspire/laravel-rust-tenancy"
+description = "Multi-tenancy for Laravel Rust: tenant identification, single-database and database-per-tenant isolation, tenant-aware cache, storage, jobs, and commands."
+readme = "README.md"
+keywords = ["laravel", "tenancy", "multi-tenant", "saas", "database"]
+categories = ["web-programming", "database"]
+include = ["src/**", "database/migrations/**", "build.rs", "Cargo.toml", "README.md", "LICENSE"]
+
+[lib]
+name = "crenspire_tenancy"
+
+[features]
+default = []
+## Enable a database driver of `laravel-rust`. An application that installs the package already
+## enables one, so these only matter when you build the package on its own.
+sqlite = ["laravel-rust/database-sqlite"]
+postgres = ["laravel-rust/database-postgres"]
+mysql = ["laravel-rust/database-mysql"]
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["raw_value"] }
+thiserror = "2"
+tokio = { version = "1", features = ["rt"] }
+
+[dev-dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["database-sqlite"] }
